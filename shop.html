@@ -1,0 +1,177 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>青叶书店 · 在线选书</title>
+<style>
+:root{--red:#b23e2c;--green:#154a42;--gold:#bf8a2b;--ink:#1e2b27;--paper:#faf4e4;--line:#e7e0cf;}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.72 "PingFang SC","Microsoft YaHei",sans-serif;
+ background-color:#f4efe1;background-image:radial-gradient(#c9bfa4 0.6px,transparent 0.6px),linear-gradient(180deg,#faf7ee,#f2ecdc);background-size:22px 22px,100% 100%;background-blend-mode:soft-light,normal}
+a{color:var(--green);text-decoration:none}a:hover{color:var(--red)}
+main,.wrap{width:min(1280px,94%);margin:auto}main{padding-bottom:70px}
+h2{margin:32px 0 16px}small{color:#5c5649}
+form,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}form{margin:16px 0}
+input,button{padding:11px 17px;border:1px solid #cfc9b6;border-radius:7px;font:inherit}
+input{flex:1;min-width:0;background:#fffdf6;color:var(--ink)}input::placeholder{color:#8b8574}
+input:focus{outline:2px solid #8fb4aa;border-color:var(--green)}
+button{background:var(--green);color:#fff;border:1px solid var(--green);cursor:pointer;font-weight:600;transition:.15s}
+button:hover{filter:brightness(1.08);transform:translateY(-1px)}button:active{transform:translateY(0)}
+section{overflow:auto;background:#fffdf7;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 16px #3a322014}
+table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}th{background:#eaf0e9;color:#24423c;font-weight:700}tr:last-child td{border-bottom:0}
+
+/* 顶部 */
+header{background:#fffdf7;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #3a322010}
+.top{background:#154a42;color:#dceae4;font-size:14px}
+.top .wrap,.brand,nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.top .wrap{min-height:40px}.top a{color:#eaf4ef}.top a:hover{color:#ffd9c4}
+.top form{margin:0}.top button,.plain{background:none;color:inherit;padding:0;border:0;font-weight:400}
+.top button:hover,.plain:hover{filter:none;transform:none}
+.top a.active{color:#ffd9c4;font-weight:700}
+.brand{padding:26px 0 18px}
+.logo{font:700 34px "Songti SC","SimSun",serif;letter-spacing:3px;display:flex;align-items:center;gap:13px;color:var(--green)}
+.logo small{display:block;font:600 11px "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:3px;margin-top:3px;color:#6d8a80}
+#search{border:2px solid var(--green);border-radius:8px;flex:1;max-width:600px;margin:0;gap:0;flex-wrap:nowrap;background:#fff;box-shadow:0 2px 8px #154a4212}
+#search input{border:none;background:transparent;font-size:15px}#search button{border:0;border-radius:0 6px 6px 0;padding-inline:30px}
+.cart{color:var(--green);background:#fffdf7;border:1px solid #b9cec5;border-radius:8px;font-size:15px;padding:12px 18px;white-space:nowrap}
+.cart b{color:var(--red);margin-left:6px;font-size:17px}
+nav{justify-content:flex-start;gap:6px;font-size:16px;white-space:nowrap;overflow:auto;position:sticky;top:0;z-index:20;background:#fffdf7;border-top:1px solid var(--line);padding-bottom:8px}
+nav strong{min-width:224px;background:#154a42;color:#fff;padding:12px 22px;border-radius:8px;font-weight:600;letter-spacing:1px}
+nav a{position:relative;padding:11px 13px;color:#3a4a45;border-radius:6px;transition:.15s}
+nav a:hover{color:var(--red);background:#f6efe0}
+nav a.active{color:var(--red);font-weight:700;background:#faf1e2}
+nav a.active:after{content:"";position:absolute;left:13px;right:13px;bottom:2px;height:3px;border-radius:3px;background:var(--red)}
+
+/* 首页舞台：左大展示卡 + 右聊天推荐栏 */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:18px;margin-top:18px;align-items:stretch}
+.cats{display:flex;flex-wrap:wrap;gap:9px 10px;background:#154a42;color:#e3efe9;border-radius:9px;padding:13px 18px;margin-top:16px}.cats div{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.cats button{font-size:13px;padding:6px 12px;background:#ffffff12;color:#d8e8e0;border:1px solid #ffffff24;border-radius:18px}
+.cats button:first-child{color:#fff;font-size:14px;font-weight:700;background:#ffffff1c}
+.cats button:hover{text-decoration:none;color:#fff;background:#ffffff2b}
+.showcase{position:relative;overflow:hidden;border-radius:14px;min-height:460px;box-shadow:0 10px 32px #2b3d3630}
+.hero{position:relative;height:100%;min-height:460px;background:#e9dcc0}.land{position:absolute;width:100%;height:100%;inset:0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0e2a25dd 0%,#0e2a25aa 45%,transparent 82%);pointer-events:none}
+.hero-tags{position:absolute;top:20px;left:24px;z-index:2;display:flex;gap:9px}.hero-tags span{background:#ffffff26;border:1px solid #ffffff5c;color:#fff;border-radius:22px;padding:6px 15px;font-size:13px;backdrop-filter:blur(3px)}.hero-tags .tag-live{background:#b23e2c;border-color:#b23e2c;font-weight:600}.hero-tags .tag-live:before{content:"●";font-size:9px;margin-right:6px;vertical-align:2px}
+.pause{position:absolute;top:20px;right:20px;z-index:2;background:#ffffff2b;border:1px solid #ffffff66;color:#fff;border-radius:22px;padding:7px 15px;font-size:13px;backdrop-filter:blur(3px)}
+.copy{position:absolute;left:6%;top:24%;z-index:2;color:#fff;text-shadow:0 2px 16px #0008;max-width:62%}
+.copy span{font-size:14px;letter-spacing:5px;color:#ffdcc7}
+.copy h1{font:700 clamp(38px,4.4vw,64px)/1.22 "Songti SC","SimSun",serif;letter-spacing:5px;margin:16px 0}
+.copy p{font-size:17px;letter-spacing:2px;margin:0 0 26px;color:#f3ece0}
+.copy button{border-radius:32px;background:var(--red);border-color:var(--red);padding:13px 28px;font-size:16px}
+.featured{position:absolute;right:20px;bottom:60px;z-index:2;width:246px;background:#fffdf7;border-radius:12px;padding:15px;box-shadow:0 14px 34px #0007}
+.featured .ft{font-size:12px;color:#6f6859;letter-spacing:1px}
+.featured .fb{display:flex;gap:12px;align-items:center;margin:10px 0}
+.featured .fb .cover{width:56px;height:80px;margin:0;font-size:10px;padding:10px 3px 0 7px;box-shadow:inset 2px 0 #0003,2px 3px 6px #25302c33}
+.featured .fb .cover:before{width:32px;height:32px;bottom:8px;left:13px}.featured .fb .cover:after{display:none}
+.featured .fb strong{display:block;font-size:15px;line-height:1.35;color:var(--ink)}
+.featured .fb .fp{color:var(--red);font-weight:700;font-size:16px}
+.featured .fa{display:flex;gap:8px;margin-top:12px}.featured .fa button{flex:1;padding:9px 4px;font-size:13px;border-radius:7px}.featured .fa .view{background:#eaf1ec;color:var(--green);border-color:#cfe0d8}
+.hero-foot{position:absolute;left:6%;right:20px;bottom:18px;z-index:2;display:flex;align-items:center;justify-content:space-between}
+.dots{display:flex;gap:7px}.dots i{width:24px;height:4px;border-radius:2px;background:#ffffff80;cursor:pointer;transition:.2s}.dots i.on{background:#fff;width:38px}
+.controls{color:#fff;display:flex;align-items:center;gap:13px;font-size:13px}
+.controls button{border-radius:100%;border:1px solid #fff9;background:#ffffff1c;color:#fff;font-size:22px;padding:0;width:34px;height:34px;line-height:1}
+
+/* 编辑推荐聊天栏 */
+.chat{display:flex;flex-direction:column;background:#fffdf7;border:1px solid var(--line);border-radius:13px;overflow:hidden;height:460px;box-shadow:0 6px 22px #3a322018}
+.chat-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px solid var(--line);background:linear-gradient(105deg,#154a42,#236459)}
+.chat-head h3{margin:0;font:700 20px "Songti SC","SimSun",serif;color:#fff;letter-spacing:2px}
+.chatpause{background:#ffffff1f;border:1px solid #ffffff47;color:#fff;font-size:13px;padding:5px 13px;border-radius:16px}
+.chatpause:hover{background:#ffffff33}
+.chat-sub{font-size:12px;color:#5c5649;padding:9px 18px;background:#f7f2e5;border-bottom:1px solid var(--line)}
+.chat-list{flex:1;overflow:auto;padding:8px 0}
+.chat-msg{display:flex;gap:11px;padding:13px 16px;border-bottom:1px solid #f0ead9}
+.chat-msg:last-child{border-bottom:0}
+.chat-msg .av{width:34px;height:34px;flex:none;border-radius:50%;background:#154a42;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;border:2px solid #fff;box-shadow:0 2px 6px #0002}
+.chat-msg:nth-child(3n+2) .av{background:#b23e2c}.chat-msg:nth-child(3n+3) .av{background:#bf8a2b}
+.chat-msg .body{flex:1;min-width:0}
+.chat-msg .who{font-size:13px;color:#6f6859}.chat-msg .who b{color:#2b3b36;margin-right:7px}
+.chat-msg .txt{font-size:14px;color:#39423e;margin:4px 0;cursor:pointer;line-height:1.5}.chat-msg .txt:hover{color:var(--red)}
+.chat-msg .price{color:var(--red);font-weight:700;font-size:15px}
+.chat-msg .chatbuy{font-size:12px;color:var(--green);border:1px solid #bdd1c8;border-radius:14px;padding:3px 11px;background:#fff;cursor:pointer;margin-left:8px}
+.chat-msg .chatbuy:hover{background:#eaf1ec}
+
+/* 书目网格 */
+.heading{margin:30px 0 16px}.heading h2{margin:0;border-left:5px solid var(--red);padding-left:14px;font:700 23px "Songti SC","SimSun",serif;color:#233b36}
+.heading .plain{font-size:14px;color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.card{background:#fffdf7;padding:16px;border:1px solid var(--line);border-radius:10px;min-width:0;transition:.2s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--green),var(--gold))}
+.card:hover{box-shadow:0 10px 28px #2b3d3633;transform:translateY(-4px);border-color:#d3c9ae}
+.card>button{display:block;width:100%;color:inherit;text-align:left;background:none;border:0;padding:0}
+.card>button:hover{filter:none;transform:none}
+.card strong,.card small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card strong{font-size:17px;margin-top:14px;color:var(--ink)}
+.card small{font-size:13px;color:#6f6859;margin-top:2px}
+.card footer{display:flex;align-items:center;justify-content:space-between;margin-top:12px;color:var(--red);font-size:19px;font-weight:700}
+.card footer button{background:#e8f1ec;color:var(--green);border-color:#cfe0d8;padding:6px 12px;font-size:14px;border-radius:7px}
+
+/* 生成式封面 */
+.cover{display:block;position:relative;isolation:isolate;width:116px;height:164px;margin:12px auto 18px;text-align:center;padding:18px 9px 0 12px;font:700 18px/1.4 "Songti SC","SimSun",serif;overflow:hidden;background:var(--paper,#faf4e4);color:var(--ink,#1e2b27);border-radius:2px 5px 5px 2px;box-shadow:inset 3px 0 #0003,inset 5px 0 #fff3,4px 7px 11px #25302c33}
+.cover:before,.cover:after{content:"";position:absolute;z-index:-1}
+.cover:before{background:var(--sun,#c1694a);width:64px;height:64px;bottom:14px;left:26px;border-radius:50%}
+.cover:after{width:160%;height:50%;left:-20%;bottom:-21%;background:var(--ink,#1e2b27);transform:rotate(-21deg)}
+.v1:after{bottom:-15%;border-radius:50%;transform:rotate(24deg)}
+.v2:before{border-radius:0;transform:rotate(45deg)}
+.v2:after{background:repeating-linear-gradient(90deg,var(--ink,#1e2b27) 0 3px,transparent 3px 7px);bottom:-10%}
+.v3:before{box-shadow:0 0 0 5px var(--paper,#faf4e4),0 0 0 6px var(--ink,#1e2b27);bottom:-10px}
+.v3:after{transform:rotate(30deg)}
+
+/* 弹窗 */
+dialog{border:0;border-radius:16px;color:var(--ink);width:min(520px,94%);padding:30px;box-shadow:0 24px 70px #06201a66}
+dialog::backdrop{background:#092923b8;backdrop-filter:blur(3px)}
+dialog form{flex-direction:column;align-items:stretch}dialog h2{margin:0 0 15px;font-size:20px}
+#close{float:right;font-size:26px;background:none;border:0;color:#8b8574;padding:0}
+.line{display:flex;gap:10px;align-items:center;margin:12px 0}.line span{flex:1}.line input{width:80px;flex:none;padding:8px}
+#checkout input{min-width:200px}#auth{display:none}#account{scroll-margin-top:20px}
+.pop-head{display:flex;align-items:center;gap:13px;margin:-4px 0 22px;padding-bottom:17px;border-bottom:2px solid var(--line)}
+.pop-head .pop-ico{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--green);color:#fff;font-size:23px}
+.pop-head h2{margin:0;font:700 23px "Songti SC","SimSun",serif;letter-spacing:1px}
+.pop-head p{margin:3px 0 0;color:#6f6859;font-size:13px}
+
+/* 购物车 */
+.cart-list{max-height:52vh;overflow:auto;margin:4px -6px 0;padding:0 6px}
+.cart-item{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px dashed #ddd5c0}.cart-item:last-child{border-bottom:0}
+.cart-cover{flex:none}.cart-cover .cover{width:56px;height:80px;margin:0;font-size:10px;padding:10px 4px 0 8px;box-shadow:inset 2px 0 #0003,2px 3px 6px #25302c33}
+.cart-cover .cover:before{width:32px;height:32px;bottom:8px;left:13px}.cart-cover .cover:after{display:none}
+.cart-info{flex:1;min-width:0}.cart-info strong{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.cart-info small{display:block;color:#6f6859;font-size:13px}.cart-info .unit{color:var(--red);font-weight:700}
+.stepper{display:inline-flex;align-items:center;border:1px solid #cfd6d0;border-radius:8px;overflow:hidden;background:#fff;flex:none}
+.stepper button{width:32px;height:32px;padding:0;border:0;background:#eaf1ec;color:var(--green);font-size:18px;line-height:1;border-radius:0}
+.stepper button:hover{background:#dbe8e0;transform:none}
+.stepper input{width:40px;height:32px;padding:0;border:0;text-align:center;font-weight:700;flex:none;border-left:1px solid #e3e8e5;border-right:1px solid #e3e8e5}
+.cart-sub{width:80px;text-align:right;font-weight:700;color:#2b3b36;flex:none}
+.cart-del{border:0;background:none;color:#8b8574;font-size:13px;padding:4px;flex:none}.cart-del:hover{color:var(--red)}
+.cart-empty{text-align:center;padding:28px 10px 32px;color:#6f6859}
+.cart-empty .big{font-size:46px;line-height:1;margin-bottom:12px}.cart-empty b{display:block;color:#39423e;font-size:17px;margin-bottom:6px}
+.cart-total{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 6px;padding:16px 18px;background:#f6f0e0;border:1px solid var(--line);border-radius:10px}
+.cart-total .lbl{color:#5c5649;font-size:14px}.cart-total .amt{font:700 28px "Songti SC","SimSun",serif;color:var(--red)}
+.cart-note{font-size:13px;color:#6f6859;margin:0 0 18px}
+.pop-actions{display:flex;gap:11px;justify-content:flex-end}.pop-actions .btn-ghost{background:#fff;border:1px solid #cfd8d3;color:var(--green)}
+.pop-actions button{border-radius:8px;padding:12px 24px;font-weight:700;font-size:15px}
+
+/* 图书详情弹窗 */
+.detail{display:flex;gap:20px}.detail .cover{width:140px;height:198px;margin:0;flex:none;font-size:16px;padding:16px 6px 0 10px}
+.detail .cover:before{width:76px;height:76px;bottom:16px;left:28px}.detail .meta{flex:1;min-width:0}
+.detail .meta h3{margin:0 0 8px;font:700 22px "Songti SC","SimSun",serif;color:var(--ink)}
+.detail .meta p{margin:7px 0;font-size:14px;color:#4c5651}
+.detail .meta .price{color:var(--red);font:700 25px "Songti SC","SimSun",serif}
+.detail .meta .toc{background:#f6f0e0;border-radius:7px;padding:10px 12px;color:#595247;font-size:13px;line-height:1.7;max-height:110px;overflow:auto;margin-top:8px}
+.detail .meta button{width:100%;margin-top:16px;border-radius:8px;padding:12px;font-weight:700;font-size:15px}
+.pop-foot{text-align:center;margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+.pop-foot button{color:var(--green);font-size:14px;background:none;border:0}
+dialog form>button{background:var(--green);color:#fff;border-radius:8px;padding:13px;font-weight:700;margin-top:4px}
+dialog form input{padding:13px 15px;border:1px solid #d5d2c6;border-radius:7px}
+dialog form label{font-size:14px;color:#5c5649}
+
+/* 内页统一美化 */
+.page-head{display:flex;align-items:center;gap:18px;background:linear-gradient(105deg,#154a42,#22685c);color:#fff;border-radius:13px;padding:24px 28px;margin:20px 0 10px;box-shadow:0 8px 26px #154a4238}
+.page-head .ph-ico{width:56px;height:56px;flex:none;display:grid;place-items:center;border-radius:50%;background:#ffffff24;border:1px solid #ffffff63;font:700 26px "Songti SC","SimSun",serif}
+.page-head h1{margin:0;font:700 28px "Songti SC","SimSun",serif;letter-spacing:2px}
+.page-head p{margin:5px 0 0;color:#d4e9e1;font-size:14px}
+main h2{margin:30px 0 14px;font:700 21px "Songti SC","SimSun",serif;color:#233b36;border-left:5px solid var(--red);padding-left:14px}
+section table th{background:#eaf0e9;color:#24423c;font-weight:700}section table td,section table th{padding:14px 16px}section table tr:hover td{background:#faf6e9}
+main form{background:#fffdf7;border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:16px 0;box-shadow:0 2px 12px #3a322010}
+main form input{border:1px solid #d5d2c6;background:#fffdf6}
+main>#checkout,main>#account,main>#orders{background:#fffdf7;border:1px solid var(--line);border-radius:11px;padding:20px 22px;margin:18px 0}
+main>#checkout h2,main>#account h2,main>#orders h2{margin-top:0}
+main a[href^='/']{color:var(--green);font-weight:700;border-bottom:1px dotted #9dbbb2}
+
+@media(max-width:1100px){.stage{grid-template-columns:1fr}.chat{height:380px}.grid{grid-template-columns:repeat(4,1fr)}.featured{display:none}}
+@media(max-width:740px){.brand{flex-wrap:wrap;padding:16px 0}.logo{font-size:25px}#search{order:3;flex-basis:100%;max-width:none}.top .wrap{flex-wrap:wrap;gap:4px;padding:6px 0}.stage{display:flex;flex-direction:column;gap:12px}.cats{gap:9px 12px;padding:12px 14px}.cats div{gap:8px}.showcase,.hero{min-height:360px}.hero{height:360px}nav strong{display:none}nav{padding-bottom:9px;gap:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{padding:12px}.card footer{font-size:17px}.copy{max-width:80%;top:22%}.copy p{font-size:15px}.copy h1{font-size:33px}.heading h2{font-size:20px}form input{min-width:140px}.chat{height:340px}}
+</style><body><main>

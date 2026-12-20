@@ -1,0 +1,35 @@
+</main>
+<header>
+<div class="top"><div class="wrap"><div id="user" class="row"></div><div class="row"><a href="/account">个人中心</a><a href="/orders">我的订单</a><a href="/checkout">快速订购</a><a href="/support">缺书与询价</a></div></div></div>
+<div class="wrap brand"><a class="logo" href="/"><svg width="52" height="52" viewBox="0 0 52 52" fill="#19594e"><path d="M2 12Q16 12 24 25L24 49Q17 40 2 39M50 12Q36 12 28 25V49Q35 40 50 39"/><path fill="#c24a34" d="M23 18Q17 2 35 1Q36 14 23 18"/></svg><div>青叶书店<small>QINGYE BOOKS</small></div></a>
+<form id="search"><input placeholder="搜索书名、作者、出版社、书号或关键词" aria-label="搜索图书" type="search"><button>搜索</button></form>
+<button class="cart" onclick="showCart()">购物车 <b id="count">0</b> 件</button></div>
+<nav class="wrap"><strong>☰　全部图书分类</strong><a href="/">首页</a><a href="#shelf" data-cat="文学艺术">文学艺术</a><a href="#shelf" data-cat="少儿童书">少儿童书</a><a href="#shelf" data-cat="人文社科">人文社科</a><a href="#shelf" data-cat="计算机">计算机</a><a href="#shelf" data-cat="科学技术">科学技术</a></nav></header>
+<div class="wrap" id="storefront">
+<div class="stage">
+<div class="showcase"><div class="hero">
+<svg class="land" viewBox="0 0 720 420" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#faf0d9"/><stop offset="1" stop-color="#dec7a0"/></linearGradient>
+<filter id="grain"><feTurbulence baseFrequency=".66" numOctaves="3" stitchTiles="stitch"/></filter>
+<g id="pine"><path d="M0 0l-17 38 9-3-19 32 16-4-23 35 30-6-1 21H6L4 92l30 6-23-34 17 4L9 35l9 3Z"/></g></defs>
+<rect width="720" height="420" fill="url(#sky)"/><circle id="sun" cx="555" cy="120" r="69" fill="#dc6945"/>
+<path fill="#bdbeaa" d="M0 286L86 262 120 270 245 217 275 222 335 192 371 190 435 141 458 159 481 153 566 218 650 139 720 120V420H0"/>
+<path fill="#83a198" d="M180 301L330 229 358 232 460 183 517 204 548 196 720 96V420H0"/>
+<path fill="#4d7a72" d="M0 260L40 248 95 285 142 277 237 312 430 279 514 223 551 229 623 173 652 179 720 141V420H0"/>
+<path fill="#f9e6bd" d="M253 293Q615 266 459 299T491 328L182 420H48Q155 366 406 325Q316 308 445 295T253 293"/>
+<path fill="#235850" d="M0 243Q80 308 147 302T326 343L0 420M720 207Q628 266 591 274T422 324L720 418"/>
+<g fill="#123e39"><path d="M0 300L230 374 135 420H0M720 271L420 347 220 420H720"/>
+<use href="#pine" transform="translate(657 166) scale(1.6)"/><use href="#pine" transform="translate(610 228)"/><use href="#pine" transform="translate(690 215)"/><use href="#pine" transform="translate(72 263) scale(.8)"/><use href="#pine" transform="translate(24 222)"/><use href="#pine" transform="translate(562 268) scale(.7)"/>
+<path d="M371 99q16 0 22 7 5-11 24-13-18 6-22 18ZM421 72q11 0 16 5 4-8 16-8l-16 12Z"/></g>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".13"/></svg>
+<div class="hero-tags"><span class="tag-live">青叶精选</span><span class="tag-vol">每期一组主题书单</span></div>
+<button class="pause" id="pauseBtn" onclick="toggleAuto()">❚❚ 暂停</button>
+<div class="copy"><span id="label"></span><h1 id="headline"></h1><p id="subtitle"></p><button id="explore">探索书单　→</button></div>
+<div class="featured" id="featured"></div>
+<div class="hero-foot"><div class="dots" id="dots"></div><div class="controls"><button aria-label="上一组" onclick="slide(-1)">‹</button><span id="page"></span><button aria-label="下一组" onclick="slide(1)">›</button></div></div>
+</div></div>
+<aside class="chat"><div class="chat-head"><h3>编辑推荐</h3><button class="chatpause" onclick="pauseChat()">暂停</button></div><div class="chat-sub">店员精选 · 与销量无关</div><div class="chat-list" id="rank"></div></aside>
+</div>
+<div class="cats" id="cats"></div>
+<div class="heading" id="shelf"><h2 id="listTitle">精选好书</h2><button class="plain" onclick="browse('')">查看全部图书 ↗</button></div><div class="grid" id="grid"></div></div>
+<dialog id="modal"><button class="plain" id="close" aria-label="关闭">×</button><div id="panel"></div></dialog>

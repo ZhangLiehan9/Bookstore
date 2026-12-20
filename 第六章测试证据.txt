@@ -1,0 +1,22 @@
+Rejected: Check constraint 'author_chk_1' is violated.
+Rejected: Check constraint 'tags_chk_1' is violated.
+Rejected: 此作品的册序已存在，请核对书号
+Rejected: 入库数量超过采购单剩余量（剩 3 册），请核对后重试
+Rejected: 本单应付 90.00 元，可用金额（含信用额度） 0.00 元，还差 90.00 元。
+Rejected: 本单应付 85.00 元，可用金额（含信用额度） 0.00 元，还差 85.00 元。
+Rejected: 本单应付 85.00 元，可用金额（含信用额度） 15.00 元，还差 70.00 元。
+Rejected: 本单应付 80.00 元，可用金额（含信用额度） 20.00 元，还差 60.00 元。
+Rejected: 未找到记录
+Rejected: 库存不足
+Rejected: 订单或数量错误
+Audit assertions passed
+after rollback works=2 orders=0
+bound literal=true
+second pending=true
+second=Store$InsufficientBalance
+balance=46.09 orders=1 ledger=1
+count(*)
+2
+ERROR 1142 (42000) at line 1: UPDATE command denied to user 'reader'@'localhost' for table 'inventory'
+balance	orders_n	ledger_n
+46.09	1	1
